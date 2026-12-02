@@ -233,6 +233,35 @@ h1{font-size:clamp(2.3rem,9vw,4.1rem);letter-spacing:-.025em;line-height:1.02}
 .advise-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .advise-list li{background:#fff;border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:var(--r);padding:16px 18px;color:var(--slate);box-shadow:0 1px 2px rgba(12,29,46,.05)}
 .advise-list b{display:block;font-family:Archivo,sans-serif;color:var(--navy);font-size:1.05rem;margin-bottom:2px}
+
+/* ===== v3: calmer, fewer boxes ===== */
+:root{--paper:#F5F3EF;--line:#E2DED6}
+.svc{display:grid;gap:0;margin-top:26px;border-top:2px solid var(--navy)}
+.svc article{padding:22px 0;border-bottom:1px solid var(--line)}
+.svc article p{color:var(--slate);margin:0 0 .5em;max-width:44ch}
+.svc .from{font-family:Archivo,sans-serif;font-weight:700;color:var(--navy)}
+.svc a.more{display:inline-block;padding:8px 0;font-family:Archivo,sans-serif;font-weight:700;text-decoration:none}
+.svc a.more::after{content:" \2192"}
+.biz{margin-top:28px;background:var(--navy);color:#fff;border-radius:var(--r);padding:24px;display:grid;gap:16px;align-items:center}
+.biz h3{color:#fff;font-size:1.3rem}.biz p{margin:0;color:#D5DEE7}
+.biz .btn{background:var(--amber);color:var(--navy-2)}
+.project{border:0;box-shadow:none;background:transparent}.project .ph{border-radius:var(--r);border-width:1px;aspect-ratio:4/5}
+.project .body{padding:14px 2px 0}.project:hover{transform:none;box-shadow:none}
+.advise-list li{border:0;border-left:3px solid var(--amber);border-radius:0;box-shadow:none;background:transparent;padding:6px 0 6px 18px}
+.closing{display:grid;gap:22px;align-items:center}.closing-btns{display:grid;gap:12px}
+.qcard textarea{min-height:70px}
+.head .btn{white-space:nowrap}
+@media (min-width:640px){.svc{grid-template-columns:1fr 1fr;column-gap:40px}}
+@media (min-width:900px){.svc{grid-template-columns:repeat(3,1fr)}.biz{grid-template-columns:1fr auto;padding:30px 34px}.closing{grid-template-columns:1.4fr 1fr}section{padding:96px 0}}
+@media (max-width:420px){.head .btn{padding:0 12px;font-size:.85rem}}
+
+.promise{display:grid;gap:26px;margin-top:28px}
+.promise h3{padding-top:14px;border-top:3px solid var(--amber);font-size:1.12rem}
+.promise p{color:var(--slate);margin:0}
+@media (min-width:640px){.promise{grid-template-columns:1fr 1fr;column-gap:40px}}
+@media (min-width:900px){.promise{grid-template-columns:repeat(4,1fr)}}
+.logo-text small{white-space:nowrap}
+@media (max-width:420px){.logo-text{font-size:.95rem}.logo-text small{font-size:.6rem;letter-spacing:.1em}.season .todo{display:none}}
 </style>
 </head>
 <body class="draft">
@@ -240,7 +269,7 @@ h1{font-size:clamp(2.3rem,9vw,4.1rem);letter-spacing:-.025em;line-height:1.02}
 <div class="draft-bar">First draft. Yellow tags mark details we still need from the firm. No photos or prices are shown until they are real. Reviews get added once the Google profile has some.</div>
 
 <!-- SEASONAL: update this bar and the hero pill each season -->
-<div class="season">Now taking on projects for 2027. <span class="todo">Confirm with Adrian</span> <a href="#quote">Get your free quote</a></div>
+<div class="season">Planning a project for 2027? We are taking bookings now. <span class="todo">Confirm with Adrian</span> <a href="#quote">Get your free quote</a></div>
 
 <header>
   <div class="wrap head">
@@ -250,15 +279,15 @@ h1{font-size:clamp(2.3rem,9vw,4.1rem);letter-spacing:-.025em;line-height:1.02}
     </a>
     <nav aria-label="Main">
       <a href="#services">Services</a>
-      <a href="#advice">Advice</a>
       <a href="#projects">Projects</a>
+      <a href="#about">About us</a>
+      <a href="#advice">Advice</a>
       <a href="#costs">Costs</a>
-      <a href="#about">About</a>
       <a href="#areas">Areas</a>
     </nav>
     <div class="head-cta">
       <a class="head-phone" href="tel:07789265287">07789 265287</a>
-      <a class="btn btn-primary" href="#quote">Free quote</a>
+      <a class="btn btn-primary" href="#quote">Get a free quote</a>
     </div>
   </div>
 </header>
@@ -272,25 +301,28 @@ h1{font-size:clamp(2.3rem,9vw,4.1rem);letter-spacing:-.025em;line-height:1.02}
       <h1><span class="kicker">Builders in Worthing since 2008</span>Make your dream home <em>a reality</em> in 2027</h1>
       <p class="sub">The extension, the loft, the new kitchen you keep talking about. We are A J Gibbs &amp; Son, a father and son building firm working in Worthing and along the coast. Plan it over Christmas and we will come out, look at the job and give you a free quote.</p>
       <div class="hero-btns">
-        <a class="btn btn-primary" href="#quote">Get my free quote</a>
+        <a class="btn btn-primary" href="#quote">Get a free quote</a>
         <a class="btn btn-ghost" href="tel:07789265287">Call 07789 265287</a>
       </div>
       <ul class="ticks">
         <li>Father and son, both working in the business</li>
-        <li>The same two directors since 2008</li>
+        <li>Building since 2008</li>
         <li>Free quote after a site visit</li>
         <li>We reply within one working day <span class="todo">Confirm</span></li>
       </ul>
     </div>
-    <form class="qcard" onsubmit="event.preventDefault();document.getElementById('sent1').hidden=false">
+    <form class="qcard" id="quote" onsubmit="event.preventDefault();document.getElementById('sent1').hidden=false">
       <h2>Start your 2027 project</h2>
-      <p class="q-sub">Three details and Adrian will call you back.</p>
+      <p class="q-sub">No obligation. Tell us what you have in mind and Adrian will call you back.</p>
       <label>Your name<input name="name" autocomplete="name" required></label>
       <label>Phone number<input name="phone" type="tel" autocomplete="tel" required></label>
       <label>Type of job
         <select name="job"><option>House extension</option><option>Loft conversion</option><option>Refurbishment</option><option>Kitchen or bathroom</option><option>Structural work</option><option>Commercial</option><option>Something else</option></select>
       </label>
-      <button class="btn btn-primary" type="submit">Get my free quote</button>
+      <label>Project postcode<input name="postcode" autocomplete="postal-code"></label>
+      <label>Anything else we should know? (optional)<textarea name="details"></textarea></label>
+      <button class="btn btn-primary" type="submit">Get a free quote</button>
+      <p class="small">Your details are only used to reply about your job.</p>
       <p class="small" id="sent1" role="status" hidden>Draft only. The form is not connected yet, so nothing was sent.</p>
     </form>
   </div>
@@ -307,38 +339,62 @@ h1{font-size:clamp(2.3rem,9vw,4.1rem);letter-spacing:-.025em;line-height:1.02}
   </div>
 </div>
 
-
-<!-- SEASONAL: 2027 build diary. Adrian supplies the real state of each quarter. -->
-<section class="diary" id="diary">
-  <div class="wrap">
-    <div class="eyebrow" style="color:var(--amber)">2027 build diary</div>
-    <h2>When could we start yours? <span class="todo">Real availability from Adrian</span></h2>
-    <p>Good builders get booked months ahead. Here is where our 2027 diary stands today.</p>
-    <div class="slots">
-      <div class="slot rv"><b>Winter</b><span class="when">January to March</span><span class="state">To confirm</span></div>
-      <div class="slot rv"><b>Spring</b><span class="when">April to June</span><span class="state">To confirm</span></div>
-      <div class="slot rv"><b>Summer</b><span class="when">July to September</span><span class="state">To confirm</span></div>
-      <div class="slot rv"><b>Autumn</b><span class="when">October to December</span><span class="state">To confirm</span></div>
-    </div>
-  </div>
-</section>
-
 <section id="services">
   <div class="wrap">
     <div class="eyebrow">What we do</div>
     <h2>What are you planning for 2027? <span class="todo">Card wording to check</span></h2>
-    <p class="lead">Homes and business premises. Pick the job you have in mind and ask us about it.</p>
-    <div class="grid three">
-      <article class="card rv"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M14 20v-6h5"/></svg></div><h3>House extensions</h3><p>Single storey, two storey and side return extensions.</p><p class="from">From £ to add</p><a class="more" href="#quote">Ask about an extension</a></article>
-      <article class="card rv"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 13l9-9 9 9"/><path d="M6 11v9h12v-9"/><rect x="10" y="9" width="4" height="4"/></svg></div><h3>Loft conversions</h3><p>Dormer, hip to gable and rooflight conversions.</p><p class="from">From £ to add</p><a class="more" href="#quote">Ask about a loft</a></article>
-      <article class="card rv"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l9-9"/><path d="M14 4l6 6-3 3-6-6z"/><path d="M4 20h4"/></svg></div><h3>Refurbishments</h3><p>Full house renovations and room by room work.</p><p class="from">From £ to add</p><a class="more" href="#quote">Ask about a refurbishment</a></article>
-      <article class="card rv"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1"/><path d="M5 10v10h14V10"/><path d="M12 10v10"/><path d="M9 14v2M15 14v2"/></svg></div><h3>Kitchens and bathrooms</h3><p>Strip out, building work and fitting.</p><p class="from">From £ to add</p><a class="more" href="#quote">Ask about a kitchen or bathroom</a></article>
-      <article class="card rv"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 18h16"/><path d="M12 6v12"/><path d="M8 6v-2h8v2M8 18v2h8v-2"/></svg></div><h3>Structural work</h3><p>Steel beams, wall removals and chimney breast removals.</p><p class="from">From £ to add</p><a class="more" href="#quote">Ask about structural work</a></article>
-      <article class="card rv"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="10" height="18"/><path d="M14 9h6v12h-6"/><path d="M7 7h1M10 7h1M7 11h1M10 11h1M7 15h1M10 15h1"/></svg></div><h3>Commercial building</h3><p>Building work for shops, offices and other business premises.</p><p class="from">From £ to add</p><a class="more" href="#quote">Ask about commercial work</a></article>
+    <div class="svc">
+      <article class="rv"><h3>House extensions</h3><p>More room without moving. Single storey, two storey and side return.</p><p class="from">From £ to add</p><a class="more" href="#quote">Ask about an extension</a></article>
+      <article class="rv"><h3>Loft conversions</h3><p>A new bedroom or office in the space you already own.</p><p class="from">From £ to add</p><a class="more" href="#quote">Ask about a loft</a></article>
+      <article class="rv"><h3>Refurbishments</h3><p>A tired house brought up to date, one room or all of it.</p><p class="from">From £ to add</p><a class="more" href="#quote">Ask about a refurbishment</a></article>
+      <article class="rv"><h3>Kitchens and bathrooms</h3><p>Stripped out, built and fitted by one firm.</p><p class="from">From £ to add</p><a class="more" href="#quote">Ask about a kitchen or bathroom</a></article>
+      <article class="rv"><h3>Structural work</h3><p>Walls out and steels in, to open up the rooms you have.</p><p class="from">From £ to add</p><a class="more" href="#quote">Ask about structural work</a></article>
+    </div>
+    <div class="biz rv">
+      <div><h3>For businesses</h3><p>Building work for shops, offices and other business premises.</p></div>
+      <a class="btn btn-dark" href="#quote">Ask about commercial work</a>
     </div>
   </div>
 </section>
 
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow">Recent work</div>
+    <h2>Jobs we have done near you <span class="todo">Needs 3 real jobs</span></h2>
+    <p class="lead">Real jobs, with the area, what the customer wanted and how long it took.</p>
+    <div class="grid three">
+      <article class="project rv"><div class="ph">Project photo 1</div><div class="body"><h3>Project title</h3><dl><dt>Area</dt><dd>To add</dd><dt>Job</dt><dd>To add</dd><dt>Time on site</dt><dd>To add</dd></dl></div></article>
+      <article class="project rv"><div class="ph">Project photo 2</div><div class="body"><h3>Project title</h3><dl><dt>Area</dt><dd>To add</dd><dt>Job</dt><dd>To add</dd><dt>Time on site</dt><dd>To add</dd></dl></div></article>
+      <article class="project rv"><div class="ph">Project photo 3</div><div class="body"><h3>Project title</h3><dl><dt>Area</dt><dd>To add</dd><dt>Job</dt><dd>To add</dd><dt>Time on site</dt><dd>To add</dd></dl></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="about">
+  <div class="wrap split">
+    <div class="ph">Photo of Alan and Adrian</div>
+    <div>
+      <div class="eyebrow">About us</div>
+      <h2>Meet your builders</h2>
+      <p>A J Gibbs &amp; Son has been a registered building company in Worthing since October 2008. It is run by father and son Alan Gibbs and Adrian Gibbs. <span class="todo">Confirm they are happy to be named</span></p>
+      <p>The person who quotes your job is the person responsible for building it. <span class="todo">Confirm true</span></p>
+      <p class="small">Their own story goes here in their words. How Alan started, when Adrian joined, and the kind of work they are proudest of.</p>
+    </div>
+  </div>
+</section>
+
+<section id="promise">
+  <div class="wrap">
+    <div class="eyebrow">What you can expect</div>
+    <h2>Building work without the worry <span class="todo">Each promise needs Adrian's yes</span></h2>
+    <div class="promise">
+      <div class="rv"><h3>You know what you are paying for</h3><p>A written quote that says what is included before any work starts.</p></div>
+      <div class="rv"><h3>You deal with your builders</h3><p>Alan and Adrian quote the job and they are the ones on it.</p></div>
+      <div class="rv"><h3>You are kept in the picture</h3><p>We tell you what is happening this week and what is next.</p></div>
+      <div class="rv"><h3>Your home is looked after</h3><p>We tidy up at the end of each day and treat the place as if it were ours.</p></div>
+    </div>
+  </div>
+</section>
 <section class="advise" id="advice">
   <div class="wrap split">
     <div>
@@ -356,40 +412,7 @@ h1{font-size:clamp(2.3rem,9vw,4.1rem);letter-spacing:-.025em;line-height:1.02}
   </div>
 </section>
 
-<section class="alt" id="projects">
-  <div class="wrap">
-    <div class="eyebrow">Recent work</div>
-    <h2>Jobs we have done near you <span class="todo">Needs 3 real jobs</span></h2>
-    <p class="lead">Every project will say where it was, what the customer asked for, what we built and how long it took, with before and after photos.</p>
-    <div class="grid three">
-      <article class="project rv"><div class="ph">Project photo 1</div><div class="body"><h3>Project title</h3><dl><dt>Area</dt><dd>To add</dd><dt>Job</dt><dd>To add</dd><dt>Time on site</dt><dd>To add</dd></dl></div></article>
-      <article class="project rv"><div class="ph">Project photo 2</div><div class="body"><h3>Project title</h3><dl><dt>Area</dt><dd>To add</dd><dt>Job</dt><dd>To add</dd><dt>Time on site</dt><dd>To add</dd></dl></div></article>
-      <article class="project rv"><div class="ph">Project photo 3</div><div class="body"><h3>Project title</h3><dl><dt>Area</dt><dd>To add</dd><dt>Job</dt><dd>To add</dd><dt>Time on site</dt><dd>To add</dd></dl></div></article>
-    </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <div><h2>Want it finished by summer?</h2><p>Jobs that start in spring get planned now. Get your free quote before the diary fills. <span class="todo">Confirm with Adrian</span></p></div>
-    <a class="btn" href="#quote">Get my free quote</a>
-  </div>
-</section>
-
-<section id="how">
-  <div class="wrap">
-    <div class="eyebrow">How it works</div>
-    <h2>From first call to finished job <span class="todo">Check against how they work</span></h2>
-    <ol class="steps">
-      <li><h3>Tell us about it</h3><p>Call or send the form with a few details and photos if you have them.</p></li>
-      <li><h3>We visit</h3><p>We come out, look at the job, hear your ideas and add our own.</p></li>
-      <li><h3>Written quote</h3><p>You get the price in writing with what is and is not included.</p></li>
-      <li><h3>We build it</h3><p>We agree a start date, do the work and walk you round at the end.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="alt" id="costs">
+<section id="costs">
   <div class="wrap split">
     <div>
       <div class="eyebrow">Costs</div>
@@ -400,19 +423,6 @@ h1{font-size:clamp(2.3rem,9vw,4.1rem);letter-spacing:-.025em;line-height:1.02}
     <div class="grid">
       <div class="card"><h3>Extensions</h3><p>Price range to add.</p></div>
       <div class="card"><h3>Loft conversions</h3><p>Price range to add.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="about">
-  <div class="wrap split">
-    <div class="ph">Photo of Alan and Adrian</div>
-    <div>
-      <div class="eyebrow">About us</div>
-      <h2>About A J Gibbs &amp; Son</h2>
-      <p>A J Gibbs &amp; Son has been a registered building company in Worthing since October 2008. It is run by father and son Alan Gibbs and Adrian Gibbs. <span class="todo">Confirm they are happy to be named</span></p>
-      <p>The person who quotes your job is the person responsible for building it. <span class="todo">Confirm true</span></p>
-      <p class="small">Their own story goes here in their words. How Alan started, when Adrian joined, and the kind of work they are proudest of.</p>
     </div>
   </div>
 </section>
@@ -440,34 +450,17 @@ h1{font-size:clamp(2.3rem,9vw,4.1rem);letter-spacing:-.025em;line-height:1.02}
   </div>
 </section>
 
-<section class="quote" id="quote">
-  <div class="wrap split">
+<section class="quote" id="contact">
+  <div class="wrap closing">
     <div>
       <div class="eyebrow" style="color:var(--amber)">Get a quote</div>
       <h2>Make 2027 the year you get it built</h2>
-      <p class="lead">Send a few details and we will call you back to arrange a visit. <span class="todo">Confirm</span></p>
-      <ul class="contact-list">
-        <li>Phone: <a href="tel:07789265287">07789 265287</a></li>
-        <li>Email: address to add <span class="todo">After domain</span></li>
-        <li>Working in Worthing and along the coast</li>
-      </ul>
+      <p class="lead">Great builds start with a conversation. Ring Adrian or send the form and we will arrange a visit.</p>
     </div>
-    <form onsubmit="event.preventDefault();document.getElementById('sent').hidden=false">
-      <div class="row">
-        <label>Your name<input name="name" autocomplete="name" required></label>
-        <label>Phone number<input name="phone" type="tel" autocomplete="tel" required></label>
-      </div>
-      <div class="row">
-        <label>Postcode<input name="postcode" autocomplete="postal-code"></label>
-        <label>Type of job
-          <select name="job"><option>House extension</option><option>Loft conversion</option><option>Refurbishment</option><option>Kitchen or bathroom</option><option>Structural work</option><option>Commercial</option><option>Something else</option></select>
-        </label>
-      </div>
-      <label>What do you need doing?<textarea name="details"></textarea></label>
-      <button class="btn btn-primary" type="submit">Send my details</button>
-      <p class="small" id="sent" role="status" hidden>Draft only. The form is not connected yet, so nothing was sent.</p>
-      <p class="small">We only use your details to reply about your job. <span class="todo">Needs privacy page</span></p>
-    </form>
+    <div class="closing-btns">
+      <a class="btn btn-primary" href="#quote">Get a free quote</a>
+      <a class="btn btn-ghost" href="tel:07789265287">Call 07789 265287</a>
+    </div>
   </div>
 </section>
 
@@ -489,8 +482,8 @@ h1{font-size:clamp(2.3rem,9vw,4.1rem);letter-spacing:-.025em;line-height:1.02}
 </footer>
 
 <div class="bar">
-  <a class="call" href="tel:07789265287">Call Adrian</a>
-  <a class="q" href="#quote">Free quote</a>
+  <a class="call" href="tel:07789265287">Call us</a>
+  <a class="q" href="#quote">Get a free quote</a>
 </div>
 
 <script>
